@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="ChaosApi.VisualsUi">ויזואליה/ממשק משתמש</string>
+  <string name="ChaosApi.Accessibility">נגישות</string>
+  <string name="ChaosApi.ChaosApiBrand">ממשק התכנות של מירה</string>
+  <string name="ChaosApi.ShowKeybindsOnButtons">הצג מקשי קיצור על הכפתורים</string>
+  <string name="ChaosApi.ShowModifiersHudOnLeftSide">הצג שינויים HUD מופעל בצד שמאל</string>
+  <string name="ChaosApi.ButtonScaleFactor">מקדם גודל הכפתורים</string>
+  <string name="ChaosApi.TopRightButtonScaleFactor">‫מקדם גודל ממשק המשתמש בפינה הימנית העליונה</string>
+  <string name="ChaosApi.MaxFps">מקסימום פריימים לשנייה</string>
+  <string name="ChaosApi.WikiOnBottomRow">הצג את הוויקי בשורה התחתונה</string>
+  <string name="ChaosApi.EnableSabotageFlashes">הפעל הבהובים של מצבי חירום</string>
+  <string name="ChaosApi.EnableSabotageBlare">הפעל צלילים של מצבי חירום</string>
+  <string name="ChaosApi.ReturnToRoleSettings">חזור להגדרות התפקיד</string>
+  <string name="ChaosApi.CustomCategory1">קטגוריה מותאמת אישית 1</string>
+  <string name="ChaosApi.CustomCategory2">קטגוריה מותאמת אישית 2</string>
+  <string name="ChaosApi.RoleTeam.Crewmate">חבר צוות</string>
+  <string name="ChaosApi.RoleTeam.Crewmate.Short">צוות</string>
+  <string name="ChaosApi.RoleTeam.Crewmate.Group">תפקידי חברי הצוות</string>
+  <string name="ChaosApi.RoleTeam.Impostor">מתחזה</string>
+  <string name="ChaosApi.RoleTeam.Impostor.Short">מתחזה</string>
+  <string name="ChaosApi.RoleTeam.Impostor.Group">תפקידי המתחזים</string>
+  <string name="ChaosApi.RoleTeam.Other">אחר</string>
+  <string name="ChaosApi.Gamemode.HideAndSeek">מחבואים</string>
+  <string name="ChaosApi.Gamemode.HideAndSeek.Description">אתה יכול לרוץ, אבל לא להתחבא!
+לשרוד עד שהזמן אוזל או להשמיד את חברי הצוות.</string>
+  <string name="ChaosApi.GameSetting.Global.ClickToClose">לחץ כדי לסגור</string>
+  <string name="ChaosApi.GameSetting.Global.ClickToOpen">לחץ כדי לפתוח</string>
+  <string name="ChaosApi.GameSetting.Preset.Hint">בחר או צור ערכת הגדרות למשחק</string>
+  <string name="ChaosApi.GameSetting.Preset.Save">שמירה</string>
+  <string name="Roles">תפקידים</string>
+  <string name="ChaosApi.RoleTeam.Neutral">נטרלי</string>
+  <string name="ChaosApi.RoleTeam.Neutral.Short">ניוט</string>
+  <string name="ChaosApi.RoleTeam.Neutral.Group">תפקידים נטרלים</string>
+  <string name="ChaosApi">התכנות של מירה</string>
+  <string name="ChaosApi.ModifierMenuDescription">הגדר כאן את המאפיינים הנוספים ואת ההגדרות שלהם!</string>
+  <string name="ChaosApi.CustomOptionMenuDescription">החל הגדרות משחק עבור מוד זה!</string>
+  <string name="ChaosApi.Gamemode.Classic">קלאסי</string>
+  <string name="ChaosApi.Gamemode.Classic.Description">חווית אמונג אס הקלאסית.
+מצאו את המתחזים או הטעו את הצוות.</string>
+  <string name="Modifiers">תוספים</string>
+  <string name="Modifier">תוסף</string>
+</resources>

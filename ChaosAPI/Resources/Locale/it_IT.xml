@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+    <string name="ChaosApi.TopRightButtonScaleFactor">Fattore Di Scala Dei Pulsanti</string>
+    <string name="Roles">Ruoli</string>
+    <string name="Modifier">Modificatore</string>
+    <string name="Modifiers">Modificatori</string>
+    <string name="ChaosApi.RoleTeam.Crewmate">Astronauta</string>
+    <string name="ChaosApi.RoleTeam.Crewmate.Short">Astronauta</string>
+    <string name="ChaosApi.RoleTeam.Impostor">Impostore</string>
+    <string name="ChaosApi.RoleTeam.Impostor.Short">Impo</string>
+    <string name="ChaosApi.RoleTeam.Neutral">Neutrale</string>
+    <string name="ChaosApi.RoleTeam.Neutral.Short">Neutro</string>
+</resources>

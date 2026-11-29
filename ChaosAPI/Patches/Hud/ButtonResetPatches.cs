@@ -1,0 +1,34 @@
+﻿using ChaosAPI.Hud;
+using HarmonyLib;
+
+namespace ChaosAPI.Patches.Hud;
+
+[HarmonyPatch(typeof(MeetingHud), nameof(MeetingHud.Start))]
+[HarmonyPatch(typeof(ExileController), nameof(ExileController.ReEnableGameplay))]
+public static class ButtonResetPatches
+{
+    public static void Postfix()
+    {
+        ResetCooldowns();
+    }
+
+    public static void ResetCooldowns()
+    {
+        foreach (var customActionButton in CustomButtonManager.CustomButtons)
+        {
+            try
+            {
+                customActionButton.ResetCooldownAndOrEffect();
+            }
+            catch (System.Exception ex)
+            {
+                Error($"Error resetting cooldown and effect for button {customActionButton.GetType().Name}: {ex}");
+            }
+
+            if (customActionButton.UsesMode == ButtonUsesMode.PerRound)
+            {
+                customActionButton.SetUses(customActionButton.MaxUses);
+            }
+        }
+    }
+}

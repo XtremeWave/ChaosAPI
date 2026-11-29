@@ -10,13 +10,12 @@
 
         <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
 
-        <VersionPrefix>0.6.1</VersionPrefix>
-        <VersionSuffix>dev</VersionSuffix>
+        <VersionPrefix>0.7.0</VersionPrefix>
 
-        <Authors>All Of Us, XtraCube, Angxl</Authors>
+        <Authors>All Of Us, XtraCube, Angxl, Liminal Studio</Authors>
         <Company>All Of Us</Company>
         <RepositoryType>git</RepositoryType>
-        <RepositoryUrl>https://github.com/All-Of-Us-Mods/MiraAPI</RepositoryUrl>
+        <RepositoryUrl>https://github.com/Fungle-Galaxy/ChaosAPI</RepositoryUrl>
         <PackageLicenseExpression>LGPL-2.1-or-later</PackageLicenseExpression>
 
         <!-- SourceLink -->

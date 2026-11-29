@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="ChaosApi">Chaos API</string>
+  <string name="ChaosApi.VisualsUi">視/介</string>
+  <string name="ChaosApi.Accessibility">無礙</string>
+  <string name="ChaosApi.ChaosApiBrand">ChaosAPI</string>
+  <string name="ChaosApi.ShowModifiersHudOnLeftSide">於左示附職之界</string>
+  <string name="ChaosApi.ShowKeybindsOnButtons">於鈕上示熱鍵</string>
+  <string name="ChaosApi.ButtonScaleFactor">鈕縮之比</string>
+  <string name="ChaosApi.TopRightButtonScaleFactor">右上角界縮之比</string>
+  <string name="ChaosApi.MaxFps">幀之極</string>
+  <string name="ChaosApi.WikiOnBottomRow">維基之鈕示於底</string>
+  <string name="ChaosApi.EnableSabotageFlashes">啟破壞赤爍</string>
+  <string name="ChaosApi.EnableSabotageBlare">啟破壞樂</string>
+  <string name="ChaosApi.ReturnToRoleSettings">反職之設</string>
+  <string name="ChaosApi.CustomCategory1">自訂類者一</string>
+  <string name="ChaosApi.CustomCategory2">自訂類者二</string>
+  <string name="ChaosApi.ModifierMenuDescription">於此定附職及其設!</string>
+  <string name="ChaosApi.CustomOptionMenuDescription">為此模組施以戲之設</string>
+  <string name="ChaosApi.Gamemode.Classic">典</string>
+  <string name="ChaosApi.Gamemode.Classic.Description">爾虞我詐典式之體驗哉!
+求奸，或欺瞞良眾。</string>
+  <string name="ChaosApi.Gamemode.HideAndSeek">藏矇</string>
+</resources>

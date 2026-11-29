@@ -34,19 +34,19 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: MiraAPI.dll
-          path: MiraAPI/bin/Release/net6.0/MiraAPI.dll
+          name: ChaosAPI.dll
+          path: ChaosAPI/bin/Release/net6.0/ChaosAPI.dll
 
       - uses: actions/upload-artifact@v4
         with:
-          name: AllOfUs.MiraAPI.nupkg
-          path: MiraAPI/bin/Release/AllOfUs.MiraAPI.*.nupkg
+          name: Liminal.ChaosAPI.nupkg
+          path: ChaosAPI/bin/Release/Liminal.ChaosAPI.*.nupkg
 
       - uses: softprops/action-gh-release@v2
         if: github.ref_type == 'tag'
         with:
           draft: true
-          files: MiraAPI/bin/Release/net6.0/MiraAPI.dll
+          files: ChaosAPI/bin/Release/net6.0/ChaosAPI.dll
 
       - name: NuGet login
         if: github.ref_type == 'tag'
@@ -58,4 +58,4 @@ jobs:
       - name: Push NuGet package
         if: github.ref_type == 'tag'
         run: |
-          dotnet nuget push MiraAPI/bin/Release/AllOfUs.MiraAPI.*.nupkg --source https://api.nuget.org/v3/index.json --api-key ${{ steps.login.outputs.NUGET_API_KEY }}
+          dotnet nuget push ChaosAPI/bin/Release/Liminal.ChaosAPI.*.nupkg --source https://api.nuget.org/v3/index.json --api-key ${{ steps.login.outputs.NUGET_API_KEY }}

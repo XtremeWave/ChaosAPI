@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="ChaosApi.TopRightButtonScaleFactor">Множитель разрешения верх.-правого интерфейса</string>
+  <string name="ChaosApi.WikiOnBottomRow">Кнопка вики под основным интерфейсом</string>
+  <string name="Roles">Роли</string>
+  <string name="Modifier">Атрибут</string>
+  <string name="Modifiers">Атрибуты</string>
+  <string name="ChaosApi.RoleTeam.Crewmate">Член Экипажа</string>
+  <string name="ChaosApi.RoleTeam.Crewmate.Short">Экипаж</string>
+  <string name="ChaosApi.RoleTeam.Impostor">Предатель</string>
+  <string name="ChaosApi.RoleTeam.Impostor.Short">Пред</string>
+  <string name="ChaosApi.RoleTeam.Neutral">Нейтрал</string>
+  <string name="ChaosApi.RoleTeam.Neutral.Short">Нейт</string>
+</resources>

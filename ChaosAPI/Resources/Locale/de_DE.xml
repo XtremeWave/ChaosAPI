@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="ChaosApi.TopRightButtonScaleFactor">Knopfskalierungsfaktor</string>
+  <string name="ChaosApi.WikiOnBottomRow">Wiki Taste auf der Hauptseite</string>
+  <string name="Roles">Rollen</string>
+  <string name="Modifier">Modifikator</string>
+  <string name="Modifiers">Modifikatoren</string>
+  <string name="ChaosApi.RoleTeam.Crewmate">Besatzung</string>
+  <string name="ChaosApi.RoleTeam.Crewmate.Short">Besatzung</string>
+  <string name="ChaosApi.RoleTeam.Impostor">Verräter</string>
+  <string name="ChaosApi.RoleTeam.Impostor.Short">Verräter</string>
+  <string name="ChaosApi.RoleTeam.Neutral">Neutral</string>
+  <string name="ChaosApi.RoleTeam.Neutral.Short">Neutral</string>
+  <string name="ChaosApi">Chaos API</string>
+  <string name="ChaosApi.VisualsUi">Effekte/Benutzeroberfläche</string>
+  <string name="ChaosApi.Accessibility">Bedienungshilfen</string>
+  <string name="ChaosApi.ChaosApiBrand">ChaosAPI</string>
+  <string name="ChaosApi.ShowModifiersHudOnLeftSide">Modifikatoren Oberfläche links zeigen</string>
+  <string name="ChaosApi.ShowKeybindsOnButtons">Tastenbelegung auf Knöpfen zeigen</string>
+  <string name="ChaosApi.ButtonScaleFactor">Knopf Skallierung</string>
+  <string name="ChaosApi.MaxFps">Maximale FPS</string>
+  <string name="ChaosApi.EnableSabotageFlashes">Sabortageblitze aktivieren</string>
+  <string name="ChaosApi.EnableSabotageBlare">Sabortage Geräusche aktivieren</string>
+  <string name="ChaosApi.ReturnToRoleSettings">Zu Rolleneinstellungen zurückkehren</string>
+  <string name="ChaosApi.CustomCategory1">Benutzerdefinierte Kategorie 1</string>
+  <string name="ChaosApi.CustomCategory2">Benutzerdefinierte Kategorie 2</string>
+  <string name="ChaosApi.ModifierMenuDescription">Bearbeite Modifikatoren und deren Einstellungen hier!</string>
+  <string name="ChaosApi.CustomOptionMenuDescription">Spieleinstellungen für die Mod speicher!</string>
+  <string name="ChaosApi.Gamemode.Classic">Klassik</string>
+  <string name="ChaosApi.Gamemode.Classic.Description">Die klassische Among Us erfahrung
+Finde den Verrähter oder täusche die Besatzung.</string>
+  <string name="ChaosApi.Gamemode.HideAndSeek">Verstecken</string>
+  <string name="ChaosApi.Gamemode.HideAndSeek.Description">Du kannst rennen, aber dich nicht Verstecken
+Überlebe die Zeit oder eliminiere die Besatzung.</string>
+  <string name="ChaosApi.GameSetting.Global.ClickToClose">Zum schließen klicken</string>
+  <string name="ChaosApi.GameSetting.Global.ClickToOpen">Zum öffnen klicken</string>
+  <string name="ChaosApi.GameSetting.Preset.Hint">Wähle oder erstelle Voreinstellungen für dieses Spiel</string>
+  <string name="ChaosApi.GameSetting.Preset.Save">Speichern</string>
+  <string name="ChaosApi.RoleTeam.Crewmate.Group">Besatzung Rollen</string>
+  <string name="ChaosApi.RoleTeam.Impostor.Group">Verräter Rollen</string>
+  <string name="ChaosApi.RoleTeam.Neutral.Group">Neutrale Rollen</string>
+  <string name="ChaosApi.RoleTeam.Other">Andere</string>
+</resources>

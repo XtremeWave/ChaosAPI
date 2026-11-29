@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="Roles">Roles</string>
+  <string name="Modifier">Modificador</string>
+  <string name="Modifiers">Modificadores</string>
+  <string name="ChaosApi.RoleTeam.Crewmate">Tripulante</string>
+  <string name="ChaosApi.RoleTeam.Crewmate.Short">Tripulante</string>
+  <string name="ChaosApi.RoleTeam.Impostor">Impostor</string>
+  <string name="ChaosApi.RoleTeam.Impostor.Short">Impostor</string>
+  <string name="ChaosApi.RoleTeam.Neutral">Neutro</string>
+  <string name="ChaosApi.RoleTeam.Neutral.Short">Neutro</string>
+  <string name="ChaosApi">Chaos API</string>
+  <string name="ChaosApi.Accessibility">Accesibilidad</string>
+  <string name="ChaosApi.ChaosApiBrand">ChaosAPI</string>
+  <string name="ChaosApi.VisualsUi">Visuales/IU</string>
+</resources>

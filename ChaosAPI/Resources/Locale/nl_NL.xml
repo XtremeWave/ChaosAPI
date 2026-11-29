@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+    <string name="ChaosApi.TopRightButtonScaleFactor">Knoppenschaalfactor</string>
+    <string name="Roles">Rollen</string>
+    <string name="Modifier">Modificator</string>
+    <string name="Modifiers">Modificatoren</string>
+    <string name="ChaosApi.RoleTeam.Crewmate">Bemanningslid</string>
+    <string name="ChaosApi.RoleTeam.Crewmate.Short">Bemanning</string>
+    <string name="ChaosApi.RoleTeam.Impostor">Bedrieger</string>
+    <string name="ChaosApi.RoleTeam.Impostor.Short">Bedrieger</string>
+    <string name="ChaosApi.RoleTeam.Neutral">Neutraal</string>
+    <string name="ChaosApi.RoleTeam.Neutral.Short">Neut</string>
+</resources>
