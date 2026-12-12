@@ -4,6 +4,7 @@ using ChaosAPI.Events.Vanilla.Player;
 using ChaosAPI.GameModes;
 using ChaosAPI.GameOptions;
 using ChaosAPI.Roles;
+using ChaosAPI.Roles.SubRoles;
 using ChaosAPI.Utilities;
 using HarmonyLib;
 using Il2CppInterop.Runtime.InteropTypes;
@@ -45,6 +46,10 @@ internal static class AmongUsClientSyncPatch
 
         ModdedOptionsManager.SyncAllOptions(clientData.Id);
         CustomRoleManager.SyncAllRoleSettings(clientData.Id);
+
+        // Secondary roles are intentionally not synced here: clientData.Character is not spawned yet, so
+        // the receiving component does not exist. A mid-round joiner therefore starts without a secondary
+        // role and gets one on the next round.
         GameModeOption.RpcSyncGamemode(PlayerControl.LocalPlayer, GameModeOption.Value);
     }
 }

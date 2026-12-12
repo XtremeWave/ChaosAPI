@@ -30,7 +30,17 @@ public static class MeetingButtonManager
             return false;
         }
 
-        var button = (Activator.CreateInstance(type) as TargetedMeetingButton)!;
+        if (type.IsAbstract || type.ContainsGenericParameters)
+        {
+            Warning($"Skipping targeted meeting button {type.Name}: abstract types and open generics cannot be instantiated.");
+            return true;
+        }
+
+        if (Activator.CreateInstance(type) is not TargetedMeetingButton button)
+        {
+            return false;
+        }
+
         context.PluginInfo.InternalTargetedMeetingButtons.Add(button);
         TargetedButtons.Add(button);
 
@@ -45,7 +55,17 @@ public static class MeetingButtonManager
             return false;
         }
 
-        var button = (Activator.CreateInstance(type) as MeetingActionButton)!;
+        if (type.IsAbstract || type.ContainsGenericParameters)
+        {
+            Warning($"Skipping meeting button {type.Name}: abstract types and open generics cannot be instantiated.");
+            return true;
+        }
+
+        if (Activator.CreateInstance(type) is not MeetingActionButton button)
+        {
+            return false;
+        }
+
         context.PluginInfo.InternalMeetingButtons.Add(button);
         UntargetedButtons.Add(button);
         return true;

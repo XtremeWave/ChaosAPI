@@ -1,5 +1,4 @@
-﻿using System;
-using AmongUs.GameOptions;
+﻿using AmongUs.GameOptions;
 using ChaosAPI.Events;
 using ChaosAPI.Events.Vanilla.Gameplay;
 using HarmonyLib;

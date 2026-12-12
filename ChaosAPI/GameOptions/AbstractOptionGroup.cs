@@ -2,8 +2,10 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using ChaosAPI.GameOptions.OptionTypes;
 using ChaosAPI.Modifiers;
 using ChaosAPI.Roles;
+using ChaosAPI.Roles.SubRoles;
 using ChaosAPI.Utilities;
 using ChaosAPI.Utilities.Assets;
 using Il2CppInterop.Runtime.Attributes;
@@ -147,6 +149,10 @@ public abstract class AbstractOptionGroup<T> : AbstractOptionGroup
             {
                 return MenuCategory.Roles;
             }
+            else if (typeof(ISubRole).IsAssignableFrom(type))
+            {
+                return MenuCategory.SecondaryRoles;
+            }
 
             return MenuCategory.Game;
         }
@@ -174,6 +180,43 @@ public abstract class AbstractRoleOptionGroup<T> : AbstractOptionGroup<T>
                 : new(role.RoleColor, role.Configuration.IconTmp);
         }
     }
+}
+
+/// <summary>
+/// Base class for option groups belonging to a secondary role.
+/// </summary>
+/// <typeparam name="T">The secondary role that the group is for.</typeparam>
+/// <remarks>
+/// Derived groups must declare their own <c>Amount</c> and <c>Chance</c> options: option scanning uses
+/// <see cref="System.Reflection.BindingFlags.DeclaredOnly"/>, so properties inherited from a base class
+/// are not picked up.
+/// </remarks>
+public abstract class AbstractSubRoleOptionGroup<T> : AbstractOptionGroup<T>, ISubRoleAssignmentSettings
+    where T : ISubRole
+{
+    /// <inheritdoc />
+    public override MenuCategory ParentMenu => MenuCategory.SecondaryRoles;
+
+    /// <inheritdoc />
+    public override uint GroupPriority => FactionGroupPriority.For(SecondaryRoleManager.GetFaction(typeof(T)));
+
+    /// <inheritdoc />
+    public override Color GroupColor => FactionGroupPriority.ColorOf(SecondaryRoleManager.GetFaction(typeof(T)));
+
+    /// <summary>
+    /// Gets a value indicating whether this group's options are shown in the Match Info Guide.
+    /// </summary>
+    /// <remarks>
+    /// Secondary roles are not integrated into the guide yet: the guide only walks
+    /// <c>RoleBehaviour</c> instances, so exposing these groups would produce an entry without content.
+    /// </remarks>
+    public override bool ShowInMatchInfoGuide => false;
+
+    /// <inheritdoc />
+    public abstract ModdedNumberOption Amount { get; }
+
+    /// <inheritdoc />
+    public abstract ModdedNumberOption Chance { get; }
 }
 
 /// <summary>
@@ -210,4 +253,13 @@ public enum MenuCategory
     /// Determines the option group is in the second custom settings tab.
     /// </summary>
     CustomTwo,
+
+    /// <summary>
+    /// Determines the option group is in the secondary roles settings tab.
+    /// </summary>
+    /// <remarks>
+    /// Appended last on purpose: the integer value of this enum is used as a tab index elsewhere,
+    /// so inserting a member in the middle would shift every existing category.
+    /// </remarks>
+    SecondaryRoles,
 }

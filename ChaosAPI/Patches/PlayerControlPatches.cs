@@ -5,6 +5,7 @@ using ChaosAPI.Events.Vanilla.Gameplay;
 using ChaosAPI.Events.Vanilla.Player;
 using ChaosAPI.Hud;
 using ChaosAPI.Modifiers;
+using ChaosAPI.Roles.SubRoles;
 using ChaosAPI.Utilities;
 using ChaosAPI.Voting;
 using HarmonyLib;
@@ -32,8 +33,14 @@ internal static class PlayerControlPatches
             voteComp.DestroyImmediate();
         }
 
+        if (__instance.TryGetComponent<PlayerRoleSlots>(out var roleSlots))
+        {
+            roleSlots.DestroyImmediate();
+        }
+
         __instance.gameObject.AddComponent<ModifierComponent>();
         __instance.gameObject.AddComponent<PlayerVoteData>();
+        __instance.gameObject.AddComponent<PlayerRoleSlots>();
     }
 
     [HarmonyPostfix]

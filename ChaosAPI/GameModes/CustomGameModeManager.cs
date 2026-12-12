@@ -26,6 +26,14 @@ public static class CustomGameModeManager
             return false;
         }
 
+        // Abstract bases and open generics are legitimate game-mode bases but cannot be instantiated.
+        // Claiming the type keeps the failure from being reported by an unrelated handler further down.
+        if (type.IsAbstract || type.ContainsGenericParameters)
+        {
+            Warning($"Skipping game mode {type.Name}: abstract types and open generics cannot be instantiated.");
+            return true;
+        }
+
         if (Activator.CreateInstance(type) is not AbstractGameMode mode)
         {
             Error($"Failed to create instance of {type.Name}");

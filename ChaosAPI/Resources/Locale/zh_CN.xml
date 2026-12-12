@@ -42,4 +42,7 @@
   <string name="ChaosApi.Gamemode.HideAndSeek">捉迷藏</string>
   <string name="ChaosApi.Gamemode.HideAndSeek.Description">你可以逃，但你躲不掉！
 撑过倒计时，或消灭所有船员。</string>
+  <string name="Search">搜索...</string>
+  <string name="ChaosApi.Wiki.PreviousPage">上一页</string>
+  <string name="ChaosApi.Wiki.NextPage">下一页</string>
 </resources>

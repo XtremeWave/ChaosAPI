@@ -3,6 +3,11 @@
 /// <summary>
 /// Chaos RPCs.
 /// </summary>
+/// <remarks>
+/// Append only. Values are implicit: inserting a member in the middle shifts every later id, and a
+/// mismatched id is not an error at runtime — it silently runs the wrong handler on clients that have a
+/// different build, which only shows up online, never in single player.
+/// </remarks>
 public enum ChaosRpc : uint
 {
     /// <summary>
@@ -84,4 +89,13 @@ public enum ChaosRpc : uint
     /// Custom RPC to sync the Gamemode option.
     /// </summary>
     SyncGamemodeOption,
+    /// <summary>
+    /// Adds a secondary role to a player.
+    /// </summary>
+    AddSubRole,
+
+    /// <summary>
+    /// Removes a secondary role from a player.
+    /// </summary>
+    RemoveSubRole,
 }

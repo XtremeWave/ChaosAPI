@@ -126,6 +126,18 @@ public static class CustomRoleManager
             return false;
         }
 
+        // Abstract bases are queued just like concrete roles, which is far worse than a throw: a role id
+        // is already consumed by RoleIds.Add, the failure only surfaces in the deferred
+        // RegisterRoleTypes pass, and "role for" runs after "options for" and "events in" so the error is
+        // reported in a context that has nothing to do with the real cause.
+        if (type.IsAbstract || type.ContainsGenericParameters)
+        {
+            // Info, not Warning: an abstract role base is the documented way to share role behaviour and
+            // is not a mistake, so it should not look like a problem in a normal log.
+            Info($"Skipping abstract role base {type.Name}.");
+            return true;
+        }
+
         if (!ModList.GetById(context.PluginInfo.PluginId).IsRequiredOnAllClients)
         {
             Error("Custom roles are only supported on all clients.");

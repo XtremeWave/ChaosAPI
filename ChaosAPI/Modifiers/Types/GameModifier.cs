@@ -57,6 +57,34 @@ public abstract class GameModifier : BaseModifier
     }
 
     /// <summary>
+    /// Determines whether the modifier is valid on a player, before assignment.
+    /// </summary>
+    /// <param name="player">The player to be checked.</param>
+    /// <returns><see langword="true"/> if the modifier is valid on the player.</returns>
+    /// <remarks>
+    /// A separate hook rather than an overload of <see cref="IsModifierValidOn(RoleBehaviour)"/> so existing
+    /// overrides keep working untouched: both hooks are always evaluated, and there is no dispatcher that
+    /// could silently pick one and skip the other. Faction filtering and sub-role vetoes are applied by
+    /// <c>ModifierManager</c> in addition to this hook, so returning <see langword="true"/> here cannot
+    /// bypass them. Implementations must be pure predicates: they run repeatedly inside the assignment loop.
+    /// </remarks>
+    public virtual bool IsModifierValidOnPlayer(PlayerControl player)
+    {
+        return true;
+    }
+
+    /// <summary>
+    /// Determines whether the modifier is still valid on a player, which runs after players are
+    /// determined but before the modifiers are given.
+    /// </summary>
+    /// <param name="player">The player to be checked.</param>
+    /// <returns><see langword="true"/> if the modifier is valid on the player.</returns>
+    public virtual bool IsModifierValidOnPlayerPostCheck(PlayerControl player)
+    {
+        return IsModifierValidOnPlayer(player);
+    }
+
+    /// <summary>
     /// Determines whether the player won the game with this modifier. The modifier with the highest priority will override other modifiers.
     /// </summary>
     /// <param name="reason">The reason why the game ended.</param>

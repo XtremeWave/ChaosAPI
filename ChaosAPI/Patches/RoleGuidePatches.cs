@@ -2315,7 +2315,7 @@ public static class RoleGuidePatches
                 0f,
                 0f,
                 _savedGroupLabelPosition.z);
-            filterSortingTmp.text = ChaosLocaleManager.Get("ChaosApi.Wiki.PrevPage", "Prev");
+            filterSortingTmp.text = ChaosLocaleManager.Get("ChaosApi.Wiki.PreviousPage", "Prev");
             groupSortingTmp.text = ChaosLocaleManager.Get("ChaosApi.Wiki.NextPage", "Next");
             _sortButtonsRepurposed = true;
         }

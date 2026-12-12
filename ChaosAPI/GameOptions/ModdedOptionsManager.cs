@@ -78,6 +78,15 @@ public static class ModdedOptionsManager
             return false;
         }
 
+        // Abstract bases are legitimate (AbstractSubRoleOptionGroup<T> is one). Activator would throw
+        // MemberAccessException on them, which surfaced as a misleading "Failed to register options"
+        // error. Claim the type here instead of letting it fall through: every later handler also needs a
+        // concrete instance, so continuing the chain only moves the failure somewhere harder to trace.
+        if (type.IsAbstract || type.ContainsGenericParameters)
+        {
+            return true;
+        }
+
         if (!Types.Add(type))
         {
             Error($"Group {type.Name} already exists.");

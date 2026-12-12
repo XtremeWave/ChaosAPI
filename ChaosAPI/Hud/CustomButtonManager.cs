@@ -33,7 +33,20 @@ public static class CustomButtonManager
 
     internal static bool RegisterButton(Type type, in ChaosPluginManager.RegistrationContext context)
     {
-        if (!type.IsAssignableTo(typeof(CustomActionButton)) || Activator.CreateInstance(type) is not CustomActionButton button)
+        if (!type.IsAssignableTo(typeof(CustomActionButton)))
+        {
+            return false;
+        }
+
+        // Must be a separate check: folding it into the condition below would let a short-circuit
+        // reorder the instantiation, and abstract types throw before the pattern match can run.
+        if (type.IsAbstract || type.ContainsGenericParameters)
+        {
+            Warning($"Skipping button {type.Name}: abstract types and open generics cannot be instantiated.");
+            return true;
+        }
+
+        if (Activator.CreateInstance(type) is not CustomActionButton button)
         {
             return false;
         }

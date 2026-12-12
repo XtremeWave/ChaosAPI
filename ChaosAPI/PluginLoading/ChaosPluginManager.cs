@@ -19,6 +19,7 @@ using ChaosAPI.MeetingAbilities;
 using ChaosAPI.Modifiers;
 using ChaosAPI.Presets;
 using ChaosAPI.Roles;
+using ChaosAPI.Roles.SubRoles;
 using ChaosAPI.Utilities;
 
 namespace ChaosAPI.PluginLoading;
@@ -56,7 +57,7 @@ public sealed class ChaosPluginManager
         ("events in", ChaosEventManager.RegisterEvents),
         ("event type", ChaosEventManager.RegisterEventType),
         ("options for", ModdedOptionsManager.RegisterGroup),
-        ("options for", LocalSettingsManager.RegisterLocalTabs),
+        ("local settings for", LocalSettingsManager.RegisterLocalTabs),
         ("color class", PaletteManager.RegisterColors),
         ("role for", CustomRoleManager.RegisterRole),
         ("modifier", ModifierManager.RegisterModifier),
@@ -180,6 +181,11 @@ public sealed class ChaosPluginManager
         {
             if (type.IsDefined<ChaosIgnoreAttribute>())
                 continue;
+
+            // Secondary roles are collected outside the handler chain on purpose: the chain stops at the
+            // first handler that returns true, so an ISubRole type that also matches an earlier handler
+            // would be silently skipped. Registration is idempotent.
+            SecondaryRoleManager.RegisterSubRole(type, in context);
 
             foreach (var (logContext, handler) in RegistrationHandlers)
             {

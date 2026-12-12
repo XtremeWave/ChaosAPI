@@ -44,6 +44,14 @@ public abstract class BaseModifier : IOptionable
     public uint TypeId => ModifierManager.GetModifierTypeId(GetType()) ?? throw new InvalidOperationException("Modifier is not registered.");
 
     /// <summary>
+    /// Gets which main roles this add-on may be assigned to.
+    /// </summary>
+    /// <remarks>
+    /// Defaults to <see cref="RoleFaction.Universal"/>, so existing modifiers keep their behaviour.
+    /// </remarks>
+    public virtual RoleFaction Faction => RoleFaction.Universal;
+
+    /// <summary>
     /// Gets the parent mod of the modifier.
     /// </summary>
     public ChaosPluginInfo ParentMod => Array.Find(

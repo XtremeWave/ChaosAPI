@@ -520,6 +520,12 @@ public class ModifierComponent(IntPtr cppPtr) : MonoBehaviour(cppPtr)
     /// </summary>
     /// <param name="modifier">The <see cref="BaseModifier"/> to add.</param>
     /// <returns>The <see cref="BaseModifier"/> that was added.</returns>
+    /// <remarks>
+    /// This is the raw entry point: it does not check <see cref="BaseModifier.Faction"/>, role or
+    /// sub-role exclusions, or per-mod hooks. That is deliberate — mods use it to force an add-on onto a
+    /// player regardless of restrictions. When replicating the normal assignment rules, call
+    /// <c>ModifierManager.IsGameModifierValid</c> (and <c>...PostCheck</c>) first.
+    /// </remarks>
     [HideFromIl2Cpp]
     public BaseModifier? AddModifier(BaseModifier modifier)
     {

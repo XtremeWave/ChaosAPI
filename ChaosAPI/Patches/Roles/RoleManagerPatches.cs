@@ -5,6 +5,7 @@ using ChaosAPI.Events.Vanilla.Gameplay;
 using ChaosAPI.GameModes;
 using ChaosAPI.Modifiers;
 using ChaosAPI.Roles;
+using ChaosAPI.Roles.SubRoles;
 using HarmonyLib;
 using UnityEngine;
 
@@ -70,10 +71,20 @@ public static class RoleManagerPatches
     [HarmonyPatch(nameof(RoleManager.SelectRoles))]
     public static void ModifierSelectionPatches()
     {
-        if (AmongUsClient.Instance.AmHost && ModifierManager.ChaosAssignsModifiers)
+        var players = PlayerControl.AllPlayerControls.ToArray()
+            .Where(plr => plr && plr.Data != null && !plr.Data.IsDead && !plr.Data.Disconnected)
+            .ToList();
+
+        if (AmongUsClient.Instance.AmHost)
         {
-            ModifierManager.AssignModifiers(
-                [.. PlayerControl.AllPlayerControls.ToArray().Where(plr => !plr.Data.IsDead && !plr.Data.Disconnected)]);
+            // The faction of every player was already captured by SubRoleEventHandlers.OnSetRole when
+            // each RpcSetRole landed; see that class for why this is not done here.
+            SecondaryRoleManager.AssignSubRoles(players);
+
+            if (ModifierManager.ChaosAssignsModifiers)
+            {
+                ModifierManager.AssignModifiers(players);
+            }
         }
 
         var roleSelection = GameManager.Instance.LogicRoleSelection.Cast<LogicRoleSelectionNormal>();

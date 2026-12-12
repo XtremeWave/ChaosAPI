@@ -30,6 +30,14 @@ public static class LocalSettingsManager
             return false;
         }
 
+        // This registrar passes constructor arguments, so an abstract type fails with MissingMethod or
+        // MemberAccess, and the outer catch reports it under the generic "options for" context.
+        if (type.IsAbstract || type.ContainsGenericParameters)
+        {
+            Warning($"Skipping local settings tab {type.Name}: abstract types and open generics cannot be instantiated.");
+            return true;
+        }
+
         if (Activator.CreateInstance(type, context.BasePlugin.Config) is not LocalSettingsTab tabInstance)
         {
             return false;
