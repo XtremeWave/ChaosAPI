@@ -1,11 +1,11 @@
 [English] | [简体中文](Translated/README_zh.md)
 
-[![Starlight badge](https://img.shields.io/badge/Download%20On-Starlight-d3b65e?style=for-the-badge)](https://starlight.allofus.dev/mods/chaos.api)
+[![Starlight badge](https://img.shields.io/badge/Download%20On-Starlight-d3b65e?style=for-the-badge)](https://starlight.allofus.dev/mods/mira.api)
 [![](https://dcbadge.limes.pink/api/server/AEfHJGwggC)](https://discord.gg/AEfHJGwggC) 
 
 > This mod is not affiliated with Among Us or Innersloth LLC, and the content contained therein is not endorsed or otherwise sponsored by Innersloth LLC. Portions of the materials contained herein are property of Innersloth LLC. © Innersloth LLC.
 
-# Chaos API
+# Mira API
 
 A thorough, but simple, Among Us modding API and utility library that covers:
 
@@ -23,31 +23,31 @@ A thorough, but simple, Among Us modding API and utility library that covers:
 - Compatibility
 - ~~Game Modes~~ (coming soon)
 
-Chaos API strives to be comprehensive, yet straightforward, while also using as many base game elements as possible.
+Mira API strives to be comprehensive, yet straightforward, while also using as many base game elements as possible.
 The result is a less intrusive, better modding API that covers general use cases.
 
 **Join the [Discord](https://discord.gg/FYYqJU2bvp) for support and to stay updated on the latest releases**
 
 # Usage
 
-To start using Chaos API, you need to:
+To start using Mira API, you need to:
 
-1. Add a reference to Chaos API either through a [DLL](https://github.com/Fungle-Galaxy/ChaosAPI/releases), project reference, or [NuGet package](https://www.nuget.org/packages/Liminal.ChaosAPI).
-2. Add a BepInDependency on your plugin class like this: `[BepInDependency(ChaosApiPlugin.Id)]`
-3. Implement the `IChaosPlugin` interface on your plugin class.
+1. Add a reference to Mira API either through a [DLL](https://github.com/Fungle-Galaxy/MiraAPI/releases), project reference, or [NuGet package](https://www.nuget.org/packages/Liminal.MiraAPI).
+2. Add a BepInDependency on your plugin class like this: `[BepInDependency(MiraApiPlugin.Id)]`
+3. Implement the `IMiraPlugin` interface on your plugin class.
 
-Chaos API also depends on [Reactor](https://github.com/NuclearPowered/Reactor) to function properly!
+Mira API also depends on [Reactor](https://github.com/NuclearPowered/Reactor) to function properly!
 Remember to include it as a reference and `BepInDependency`!
 
-For a full example, see [this file](https://github.com/Fungle-Galaxy/ChaosAPI/blob/master/ChaosAPI.Example/ExamplePlugin.cs).
+For a full example, see [this file](https://github.com/Fungle-Galaxy/MiraAPI/blob/master/MiraAPI.Example/ExamplePlugin.cs).
 
 ## Recommended Project Structure
 
-It is highly recommended to follow this project structure when using Chaos API to keep your code clean and organized.
+It is highly recommended to follow this project structure when using Mira API to keep your code clean and organized.
 You can also view the Example Mod in this repository for some guidance.
 
 ```
-MyChaosMod/
+MyMiraMod/
 ├── Buttons/
 │   └── MyCoolButton.cs
 ├── Options/
@@ -66,25 +66,25 @@ MyChaosMod/
 │   └── myAssets-win-x86.bundle
 ├── Roles/
 │   └── CoolCustomRole.cs
-├── MyChaosModPlugin.cs
+├── MyMiraModPlugin.cs
 └── MyModAssets.cs
 ```
 
 # Documentation
 
-Full documentation for every Chaos API feature is available on the **[wiki](https://github.com/Fungle-Galaxy/ChaosAPI/wiki)**:
+Full documentation for every Mira API feature is available on the **[wiki](https://github.com/Fungle-Galaxy/MiraAPI/wiki)**:
 
-- [Get Started / IChaosPlugin](https://github.com/Fungle-Galaxy/ChaosAPI/wiki/Home)
-- [Custom Roles](https://github.com/Fungle-Galaxy/ChaosAPI/wiki/Custom-Roles)
-- [Options](https://github.com/Fungle-Galaxy/ChaosAPI/wiki/Options)
-- [Modifiers](https://github.com/Fungle-Galaxy/ChaosAPI/wiki/Modifiers)
-- [Custom Buttons](https://github.com/Fungle-Galaxy/ChaosAPI/wiki/Custom-Buttons)
-- [Custom Colors](https://github.com/Fungle-Galaxy/ChaosAPI/wiki/Colors)
-- [Events](https://github.com/Fungle-Galaxy/ChaosAPI/wiki/Events)
-- [Meetings and Voting](https://github.com/Fungle-Galaxy/ChaosAPI/wiki/Meetings-and-Voting)
-- [Assets](https://github.com/Fungle-Galaxy/ChaosAPI/wiki/Assets)
-- [Keybinds](https://github.com/Fungle-Galaxy/ChaosAPI/wiki/Keybinds)
-- [Local Settings](https://github.com/Fungle-Galaxy/ChaosAPI/wiki/Local-Settings)
-- [Game Modes](https://github.com/Fungle-Galaxy/ChaosAPI/wiki/Game-Modes)
-- [Custom Game Over](https://github.com/Fungle-Galaxy/ChaosAPI/wiki/Game-Over)
-- [Utilities](https://github.com/Fungle-Galaxy/ChaosAPI/wiki/Utilities)
+- [Get Started / IMiraPlugin](https://github.com/Fungle-Galaxy/MiraAPI/wiki/Home)
+- [Custom Roles](https://github.com/Fungle-Galaxy/MiraAPI/wiki/Custom-Roles)
+- [Options](https://github.com/Fungle-Galaxy/MiraAPI/wiki/Options)
+- [Modifiers](https://github.com/Fungle-Galaxy/MiraAPI/wiki/Modifiers)
+- [Custom Buttons](https://github.com/Fungle-Galaxy/MiraAPI/wiki/Custom-Buttons)
+- [Custom Colors](https://github.com/Fungle-Galaxy/MiraAPI/wiki/Colors)
+- [Events](https://github.com/Fungle-Galaxy/MiraAPI/wiki/Events)
+- [Meetings and Voting](https://github.com/Fungle-Galaxy/MiraAPI/wiki/Meetings-and-Voting)
+- [Assets](https://github.com/Fungle-Galaxy/MiraAPI/wiki/Assets)
+- [Keybinds](https://github.com/Fungle-Galaxy/MiraAPI/wiki/Keybinds)
+- [Local Settings](https://github.com/Fungle-Galaxy/MiraAPI/wiki/Local-Settings)
+- [Game Modes](https://github.com/Fungle-Galaxy/MiraAPI/wiki/Game-Modes)
+- [Custom Game Over](https://github.com/Fungle-Galaxy/MiraAPI/wiki/Game-Over)
+- [Utilities](https://github.com/Fungle-Galaxy/MiraAPI/wiki/Utilities)
