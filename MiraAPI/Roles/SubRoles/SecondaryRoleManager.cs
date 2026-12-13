@@ -69,6 +69,16 @@ public static class SecondaryRoleManager
     }
 
     /// <summary>
+    /// Gets the role options group declared by a secondary role type.
+    /// </summary>
+    /// <param name="type">The secondary role type.</param>
+    /// <returns>The declared group, or <see langword="null"/> when the role uses its faction's default.</returns>
+    public static RoleOptionsGroup? GetGroup(Type type)
+    {
+        return Prototypes.TryGetValue(type, out var prototype) ? prototype.Group : null;
+    }
+
+    /// <summary>
     /// Finds the option group holding a secondary role's amount and chance.
     /// </summary>
     /// <param name="type">The secondary role type.</param>
@@ -215,7 +225,7 @@ public static class SecondaryRoleManager
         var valid = players
             .Where(p => p && p.Data != null && !p.Data.IsDead && !p.Data.Disconnected)
             .Where(p => !p.HasSubRole())
-            .Where(p => FactionUtils.Matches(instance.Faction, p))
+            .Where(p => FactionUtils.IsSubRoleEligible(instance, p))
             .ToList();
 
         if (valid.Count == 0)

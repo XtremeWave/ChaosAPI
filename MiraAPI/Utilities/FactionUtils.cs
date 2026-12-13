@@ -1,4 +1,5 @@
-﻿using MiraAPI.Roles;
+﻿using System;
+using MiraAPI.Roles;
 using MiraAPI.Roles.SubRoles;
 
 namespace MiraAPI.Utilities;
@@ -94,5 +95,36 @@ public static class FactionUtils
         }
 
         return TryGetMainTeam(player, out var team) && Matches(faction, team);
+    }
+
+    /// <summary>
+    /// Determines whether a secondary role may be given to a player.
+    /// </summary>
+    /// <param name="subRole">The secondary role being assigned.</param>
+    /// <param name="player">The candidate player.</param>
+    /// <returns><see langword="true"/> when the secondary role is allowed on this player.</returns>
+    /// <remarks>
+    /// Two independent filters: the coarse <see cref="ISubRole.Faction"/>, and the optional
+    /// <see cref="ISubRole.RequiredMainGroup"/> which narrows it to one main-role group (for example a
+    /// secondary role that only neutral killers may receive).
+    /// </remarks>
+    public static bool IsSubRoleEligible(ISubRole subRole, PlayerControl? player)
+    {
+        if (!Matches(subRole.Faction, player))
+        {
+            return false;
+        }
+
+        if (subRole.RequiredMainGroup is not { } required)
+        {
+            return true;
+        }
+
+        if (player?.Data?.Role is not ICustomRole main)
+        {
+            return false;
+        }
+
+        return string.Equals(main.RoleOptionsGroup.Name, required.Name, StringComparison.Ordinal);
     }
 }

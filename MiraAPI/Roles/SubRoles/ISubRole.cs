@@ -52,6 +52,28 @@ public interface ISubRole : IOptionable
     RoleFaction Faction { get; }
 
     /// <summary>
+    /// Gets the role group this secondary role belongs to, or <see langword="null"/> to use its faction's
+    /// default group.
+    /// </summary>
+    /// <remarks>
+    /// Reuses <see cref="RoleOptionsGroup"/> rather than a bespoke enum. Real mods split neutral into
+    /// several sub-factions (killing, benign, evil, outlier), which a four-value faction enum cannot
+    /// express; main roles already expose their grouping through this same type, so the settings page can
+    /// group secondary roles the same way it groups roles.
+    /// </remarks>
+    RoleOptionsGroup? Group => null;
+
+    /// <summary>
+    /// Gets the main-role group this secondary role is restricted to, or <see langword="null"/> to allow
+    /// any main role matching <see cref="Faction"/>.
+    /// </summary>
+    /// <remarks>
+    /// Compared by <see cref="RoleOptionsGroup.Name"/>, not by colour or priority: a mod can restyle a
+    /// group without changing which secondary roles it accepts.
+    /// </remarks>
+    RoleOptionsGroup? RequiredMainGroup => null;
+
+    /// <summary>
     /// Gets how many players may receive this secondary role in a single game.
     /// </summary>
     /// <returns>The maximum amount for one game.</returns>

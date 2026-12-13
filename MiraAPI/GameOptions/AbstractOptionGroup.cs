@@ -201,7 +201,9 @@ public abstract class AbstractSubRoleOptionGroup<T> : AbstractOptionGroup<T>, IS
     public override uint GroupPriority => FactionGroupPriority.For(SecondaryRoleManager.GetFaction(typeof(T)));
 
     /// <inheritdoc />
-    public override Color GroupColor => FactionGroupPriority.ColorOf(SecondaryRoleManager.GetFaction(typeof(T)));
+    public override Color GroupColor => SecondaryRoleManager.GetGroup(typeof(T)) is { } group
+        ? group.Color
+        : FactionGroupPriority.ColorOf(SecondaryRoleManager.GetFaction(typeof(T)));
 
     /// <summary>
     /// Gets a value indicating whether this group's options are shown in the Match Info Guide.
