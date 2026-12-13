@@ -81,4 +81,10 @@ Outlive the timer or eliminate the crew.</string>
     <string name="MiraApi.SubRoleMenuName">Sub Roles</string>
     <string name="MiraApi.SubRoleMenuDescription">Configure secondary roles and their quotas here!</string>
     <string name="SecondaryRolesTab">Sub Roles</string>
+    <string name="MiraApi.RoleTeam.Neutral.TaskHeader">You have no tasks. Complete your own objective to win.</string>
+    <string name="MiraApi.RoleTeam.Neutral.Benign">Neutral (Benign)</string>
+    <string name="MiraApi.RoleTeam.Neutral.Evil">Neutral (Evil)</string>
+    <string name="MiraApi.RoleTeam.Neutral.Killing">Neutral (Killing)</string>
+    <string name="MiraApi.RoleTeam.Neutral.Outlier">Neutral (Outlier)</string>
+    <string name="MiraApi.RoleTeam.Neutral.Afterlife">Neutral (Afterlife)</string>
 </resources>

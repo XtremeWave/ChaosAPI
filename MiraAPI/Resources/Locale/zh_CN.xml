@@ -48,4 +48,10 @@
   <string name="MiraApi.SubRoleMenuName">副职业</string>
   <string name="MiraApi.SubRoleMenuDescription">在此配置副职业的数量与出现概率！</string>
   <string name="SecondaryRolesTab">副职业</string>
+  <string name="MiraApi.RoleTeam.Neutral.TaskHeader">你没有任务。完成自己的目标即可获胜。</string>
+  <string name="MiraApi.RoleTeam.Neutral.Benign">中立（无害）</string>
+  <string name="MiraApi.RoleTeam.Neutral.Evil">中立（邪恶）</string>
+  <string name="MiraApi.RoleTeam.Neutral.Killing">中立（击杀）</string>
+  <string name="MiraApi.RoleTeam.Neutral.Outlier">中立（异常）</string>
+  <string name="MiraApi.RoleTeam.Neutral.Afterlife">中立（来世）</string>
 </resources>
